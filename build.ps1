@@ -12,4 +12,7 @@ if (Test-Path -LiteralPath $reference) {
 }
 gcc -std=c99 -Wall -Wextra -pedantic (Join-Path $root 'src/campusnav.c') -o (Join-Path $root 'campusnav.exe')
 if ($LASTEXITCODE -ne 0) { throw 'C compilation failed' }
-Write-Host 'Built C program and prepared static site.'
+$docs = Join-Path $root 'docs'
+New-Item -ItemType Directory -Force -Path $docs | Out-Null
+Copy-Item -Path (Join-Path $dist '*') -Destination $docs -Recurse -Force
+Write-Host 'Built C program and prepared static site plus GitHub Pages files.'

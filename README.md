@@ -4,13 +4,15 @@
 
 ## 使用与维护
 
-网页入口：https://campusnav-baoshan-2026.newjuice32.chatgpt.site
+GitHub Pages 入口：https://primine-git.github.io/campusnav-baoshan/
+
+源码仓库：https://github.com/Primine-git/campusnav-baoshan
 
 选择起点和目的地即可查看路线；可以交换起终点、点击图上的地点设为起点，或通过“常用目的地”快速查询。原始平面图可在网页中打开。
 
 项目采用静态网页，地点和道路共用两份 CSV。`data/places.csv` 的字段为 `id,name,x,y,category`，其中 x、y 是示意图百分比位置；`data/roads.csv` 的字段为 `from,to,meters`，道路按双向处理。后续取得实测数据后，应核对道路连通、位置与米数，再更新 CSV 并重新发布。上线前还需复核施工封闭、入口开放状态等变化。
 
-在 Windows PowerShell 中运行 `./build.ps1` 可编译 C 语言路线核心并复制数据到 `dist/`；运行 `./test.ps1` 检查核心路线。运行 `./campusnav.exe --list` 查看地点编号，运行 `./campusnav.exe 0 2` 查询正大门到图书馆。网页可通过任意静态 HTTP 服务打开 `dist/`；直接双击 HTML 可能导致浏览器阻止 CSV 加载。
+在 Windows PowerShell 中运行 `./build.ps1` 可编译 C 语言路线核心、复制数据到 `dist/`，并同步 GitHub Pages 使用的 `docs/`；运行 `./test.ps1` 检查核心路线。运行 `./campusnav.exe --list` 查看地点编号，运行 `./campusnav.exe 0 2` 查询正大门到图书馆。网页可通过任意静态 HTTP 服务打开 `dist/`；直接双击 HTML 可能导致浏览器阻止 CSV 加载。
 
 ## 技术说明
 

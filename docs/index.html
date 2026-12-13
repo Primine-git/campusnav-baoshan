@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="CampusNav 校园通：查找保山学院校园地点，规划参考步行路线。">
+  <title>CampusNav 校园通 · 保山学院</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="quick.css">
+</head>
+<body>
+  <header class="topbar"><div class="brand"><span class="logo">C<span>✦</span></span><div><strong>CampusNav</strong><small>保山学院 · 校园通</small></div></div><span class="top-tag">校园地点与路线</span></header>
+  <main>
+    <section class="intro"><div><p class="eyebrow">BAOSHAN UNIVERSITY · CAMPUS GUIDE</p><h1>去哪儿？<em>校园通带你找路。</em></h1><p>选择起点和目的地，查看校园地点与参考路线。</p></div><div class="area"><strong>70.9<small>万㎡</small></strong><span>校园占地面积约</span></div></section>
+    <div class="layout">
+      <aside class="panel controls"><div class="section-title"><span>路线规划</span><h2>从哪里出发？</h2></div><label for="start">起点</label><select id="start"></select><label for="end">目的地</label><select id="end"></select><div class="actions"><button id="swap" class="secondary" type="button">交换起终点</button><button id="search" type="button">查看参考路线</button></div><div id="result" class="result" aria-live="polite"></div><div class="note"><strong>出行提示</strong><p>地点参考保山学院平面图；路线连线和路程尚未实地核验。请以现场道路、施工和通行标识为准。</p></div></aside>
+      <section class="map-panel"><div class="map-head"><div><span class="section-title">校园地图</span><h2>保山学院地点示意</h2></div><button id="reference" class="text-button" type="button">查看原始平面图</button></div><div class="map-wrap"><svg id="map" viewBox="0 0 1000 720" role="img" aria-label="校园地点与参考路线示意图"></svg><div class="map-legend"><span><i class="legend-route"></i>参考路线</span><span><i class="legend-node"></i>地点</span></div></div><div class="map-foot">点击地图上的地点可设为起点 · 示意位置并非精确坐标</div></section>
+    </div>
+    <section class="bottom"><div><span class="section-title">快速出发</span><h2>常用目的地</h2><p class="bottom-subtitle">点选后即可查看路线</p></div><div id="quick-places" class="quick-places"></div></section>
+  </main>
+  <dialog id="photo-dialog"><button id="close-dialog" type="button" aria-label="关闭">×</button><img src="assets/campus-map.jpg" alt="保山学院平面图，含地点编号和方位标注"><p>平面图供地点辨认；路线和路程尚未实地核验。</p></dialog>
+  <footer>CampusNav 校园通 · 保山学院地点与参考路线</footer>
+  <script src="app.js"></script>
+</body>
+</html>
