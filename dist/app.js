@@ -54,8 +54,8 @@ function update() {
   const result=$('result'); result.replaceChildren();
   if(!found){result.textContent='这两个地点之间暂无可达路线。';return;}
   const metric=document.createElement('div');metric.className='metric';metric.textContent=found.meters;
-  const unit=document.createElement('small');unit.textContent='米 · 模拟估算';metric.append(unit);result.append(metric);
-  const caption=document.createElement('p');caption.textContent=`经过 ${found.path.length} 个地点，推荐路线：`;result.append(caption);
+  const unit=document.createElement('small');unit.textContent='米 · 参考路程，未实测';metric.append(unit);result.append(metric);
+  const caption=document.createElement('p');caption.textContent=`经过 ${found.path.length} 个地点，参考路线：`;result.append(caption);
   const list=document.createElement('ol');list.className='route-list';found.path.forEach(id=>{const item=document.createElement('li');item.textContent=places[id].name;list.append(item);});result.append(list);
 }
 async function init(){
@@ -66,6 +66,7 @@ async function init(){
     matrix=Array.from({length:places.length},(_,i)=>Array.from({length:places.length},(_,j)=>i===j?0:Infinity));
     roads.forEach(({from,to,meters})=>{matrix[from][to]=matrix[to][from]=meters;});
     for(const select of [$('start'),$('end')]) places.forEach(p=>select.add(new Option(p.name,p.id)));
+    [2,5,3,12,19,4].forEach(id=>{const button=document.createElement('button');button.type='button';button.textContent=places[id].name;button.addEventListener('click',()=>{$('end').value=id;update();window.scrollTo({top:0,behavior:'smooth'});});$('quick-places').append(button);});
     $('start').value='0';$('end').value='2';update();
     $('search').addEventListener('click',update);
     $('swap').addEventListener('click',()=>{[$('start').value,$('end').value]=[$('end').value,$('start').value];update();});
